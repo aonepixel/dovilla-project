@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Day Mode: Golden Chocolate & Warm Ivory */
+/* Default Theme: Dovilla Atelier (Golden Chocolate Day) */
 :root {
   --background: oklch(0.976 0.011 82);
-  --surface: oklch(0.948 0.016 80);
+  --surface: oklch(0.948 0.014 80);
   --card: oklch(0.99 0.006 82);
   --foreground: oklch(0.24 0.045 45);
   --muted-foreground: oklch(0.46 0.032 50);
-  --primary: oklch(0.32 0.048 148); /* Deep Olive-Forest from reference & box */
+  --primary: oklch(0.32 0.048 148);
   --primary-foreground: oklch(0.985 0.006 82);
   --secondary: oklch(0.925 0.018 78);
   --secondary-foreground: oklch(0.26 0.045 45);
-  --accent: oklch(0.73 0.115 82); /* Golden Chocolate */
+  --accent: oklch(0.73 0.115 82);
   --accent-foreground: oklch(0.22 0.04 45);
   --border: oklch(0.885 0.018 78);
   --ring: oklch(0.73 0.115 82);
@@ -23,12 +23,12 @@
 
 /* Night Mode: Dark Chocolate & Brushed Gold */
 .dark {
-  --background: oklch(0.165 0.028 42); /* Rich Dark Chocolate */
-  --surface: oklch(0.205 0.032 42); /* Cocoa Ganache */
-  --card: oklch(0.225 0.032 42); /* Tempered Dark Cacao */
-  --foreground: oklch(0.945 0.016 80); /* Warm Cream */
+  --background: oklch(0.165 0.028 42);
+  --surface: oklch(0.205 0.032 42);
+  --card: oklch(0.225 0.032 42);
+  --foreground: oklch(0.945 0.016 80);
   --muted-foreground: oklch(0.74 0.024 72);
-  --primary: oklch(0.76 0.115 82); /* Brushed Gold CTA in Dark Mode */
+  --primary: oklch(0.76 0.115 82);
   --primary-foreground: oklch(0.18 0.035 42);
   --secondary: oklch(0.27 0.034 44);
   --secondary-foreground: oklch(0.945 0.016 80);
@@ -37,8 +37,45 @@
   --border: oklch(0.30 0.03 45);
   --ring: oklch(0.76 0.115 82);
   --outline-image: oklch(1 0 0 / 0.1);
-  --nav-pill: oklch(0.21 0.034 42 / 0.92);
+  --nav-pill: oklch(0.20 0.034 42 / 0.94);
   --nav-pill-foreground: oklch(0.95 0.014 80);
+}
+
+/* Läderach Swiss Edition (Gallery White + Swiss Forest Green #00632B) */
+[data-brand-theme="laderach"] {
+  --background: #ffffff;
+  --surface: #f7f5f0;
+  --card: #faf8f4;
+  --foreground: #22140e;
+  --muted-foreground: #5f4b41;
+  --primary: #00632b;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ee;
+  --secondary-foreground: #1b2e21;
+  --accent: #b8934a;
+  --accent-foreground: #ffffff;
+  --border: #e6e1d8;
+  --ring: #00632b;
+  --nav-pill: #00632b;
+  --nav-pill-foreground: #ffffff;
+}
+
+[data-brand-theme="laderach"].dark {
+  --background: #14100d;
+  --surface: #1d1713;
+  --card: #221b16;
+  --foreground: #f6f2ea;
+  --muted-foreground: #c4b5a6;
+  --primary: #1a8a4b;
+  --primary-foreground: #ffffff;
+  --secondary: #2a211b;
+  --secondary-foreground: #f6f2ea;
+  --accent: #c9a66b;
+  --accent-foreground: #14100d;
+  --border: #332922;
+  --ring: #1a8a4b;
+  --nav-pill: #0d3b20;
+  --nav-pill-foreground: #f6f2ea;
 }
 
 @theme inline {
@@ -70,6 +107,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 [dir="rtl"] body,
@@ -88,25 +126,10 @@ body {
   outline-offset: -1px;
 }
 
-/* Hide horizontal scrollbar for reference product carousel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-@keyframes goldShimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.gold-shimmer {
-  background-size: 200% 100%;
-  animation: goldShimmer 4s linear infinite;
 }

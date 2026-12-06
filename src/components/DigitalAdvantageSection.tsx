@@ -56,11 +56,11 @@ export function DigitalAdvantageSection({ lang }: DigitalAdvantageSectionProps) 
   return (
     <section
       id="why-website"
-      className="border-t border-border bg-surface py-16 sm:py-24"
+      className="border-t border-border py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-medium tracking-wider text-primary">
+          <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary">
             {lang === "en" ? "DIGITAL FLAGSHIP ADVANTAGE" : "قيمة المتجر الإلكتروني"}
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
@@ -75,17 +75,16 @@ export function DigitalAdvantageSection({ lang }: DigitalAdvantageSectionProps) 
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Clean border-top hairline grid — no boxed-card clutter */}
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title.en}
-                className="rounded-2xl border border-border bg-card p-6 space-y-3"
+                className="border-t border-border pt-5 space-y-3"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} />
-                </div>
+                <Icon className="h-5 w-5 text-primary" strokeWidth={1.5} />
                 <h3 className="font-serif text-xl font-semibold text-foreground leading-snug">
                   {item.title[lang]}
                 </h3>

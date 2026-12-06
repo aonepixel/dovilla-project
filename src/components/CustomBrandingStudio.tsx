@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Check, MessageCircle, ShoppingBag } from "lucide-react";
+import { Check, MessageCircle, ShoppingBag } from "lucide-react";
 import { BRAND, Language, formatKwd } from "@/data/dovilla";
 
 interface CustomBrandingStudioProps {
@@ -69,20 +69,17 @@ export function CustomBrandingStudio({
   return (
     <section
       id="custom-branding"
-      className="border-y border-border bg-surface py-16 sm:py-24"
+      className="border-t border-border py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Controls */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
-              <span>
-                {lang === "en"
-                  ? "Corporate, Salons, Exhibitions & Weddings"
-                  : "للشركات، المعارض، الصالونات وحفلات الزفاف"}
-              </span>
-            </div>
+            <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary">
+              {lang === "en"
+                ? "Corporate, Salons, Exhibitions & Weddings"
+                : "للشركات، المعارض، الصالونات وحفلات الزفاف"}
+            </p>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               {lang === "en"

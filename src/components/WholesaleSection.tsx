@@ -30,13 +30,13 @@ export function WholesaleSection({ lang }: WholesaleSectionProps) {
   )}`;
 
   return (
-    <section id="wholesale" className="py-16 sm:py-24 bg-background">
+    <section id="wholesale" className="border-t border-border py-16 sm:py-24 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 lg:p-12">
+        <div>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
-                <Building2 className="h-3.5 w-3.5 text-primary" strokeWidth={1.5} />
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-primary">
+                <Building2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>
                   {lang === "en"
                     ? "B2B Wholesale · 12 kg to 100 kg"
