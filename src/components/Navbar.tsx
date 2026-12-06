@@ -164,7 +164,13 @@ export function Navbar({
             >
               <Palette className="h-3.5 w-3.5 opacity-85" strokeWidth={1.5} />
               <span className="hidden sm:inline">
-                {brandTheme === "laderach" ? "Läderach" : "Atelier"}
+                {brandTheme === "laderach"
+                  ? lang === "en"
+                    ? "Theme 2"
+                    : "ثيم ٢"
+                  : lang === "en"
+                  ? "Theme 1"
+                  : "ثيم ١"}
               </span>
               <ChevronDown className="h-3 w-3 opacity-75" strokeWidth={1.5} />
             </button>
@@ -190,7 +196,7 @@ export function Navbar({
                     <span className="flex items-center gap-2">
                       <span className="h-3 w-3 rounded-full bg-[#46543D] border border-black/15" />
                       <span>
-                        {lang === "en" ? "Dovilla Atelier" : "دوفيلا أتيليه"}
+                        {lang === "en" ? "Theme 1" : "ثيم ١"}
                       </span>
                     </span>
                     {brandTheme === "atelier" && (
@@ -208,9 +214,7 @@ export function Navbar({
                     <span className="flex items-center gap-2">
                       <span className="h-3 w-3 rounded-full bg-[#00632B] border border-black/15" />
                       <span>
-                        {lang === "en"
-                          ? "Läderach Swiss"
-                          : "طابع لاديراخ السويسري"}
+                        {lang === "en" ? "Theme 2" : "ثيم ٢"}
                       </span>
                     </span>
                     {brandTheme === "laderach" && (
