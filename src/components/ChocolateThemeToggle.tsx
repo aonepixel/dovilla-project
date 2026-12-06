@@ -6,18 +6,24 @@ interface ChocolateThemeToggleProps {
   isDark: boolean;
   onToggle: () => void;
   lang: Language;
+  lightSurface?: boolean;
 }
 
 export function ChocolateThemeToggle({
   isDark,
   onToggle,
   lang,
+  lightSurface = false,
 }: ChocolateThemeToggleProps) {
   return (
     <button
       type="button"
       onClick={onToggle}
-      className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-nav-pill-foreground transition-colors duration-300 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className={`group inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        lightSurface
+          ? "border-border bg-surface text-foreground hover:bg-secondary"
+          : "border-white/15 bg-white/10 text-nav-pill-foreground hover:bg-white/20"
+      }`}
       aria-label={
         isDark
           ? "Switch to Golden Chocolate Light Mode"

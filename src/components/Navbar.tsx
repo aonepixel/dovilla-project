@@ -62,9 +62,30 @@ export function Navbar({
     },
   ];
 
+  const isLaderach = brandTheme === "laderach";
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
-      <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-xl bg-nav-pill px-4 py-2.5 text-nav-pill-foreground shadow-lg backdrop-blur-md border border-white/10 transition-colors duration-300">
+    <header
+      className={
+        isLaderach
+          ? "fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md transition-colors duration-300"
+          : "fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none"
+      }
+    >
+      {isLaderach && (
+        <div className="bg-primary px-4 py-1 text-center text-[11px] font-medium tracking-wider text-primary-foreground">
+          {lang === "en"
+            ? "SWISS COUVERTURE · SAME-DAY CHILLED DELIVERY ACROSS KUWAIT"
+            : "شوكولاتة سويسرية · توصيل مبرد في نفس اليوم لجميع مناطق الكويت"}
+        </div>
+      )}
+      <div
+        className={
+          isLaderach
+            ? "mx-auto flex max-w-7xl items-center justify-between px-4 py-3 text-foreground sm:px-6 lg:px-8"
+            : "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-xl bg-nav-pill px-4 py-2.5 text-nav-pill-foreground shadow-lg backdrop-blur-md border border-white/10 transition-colors duration-300"
+        }
+      >
         {/* Left: Related page links with animated underline hover */}
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
@@ -73,9 +94,13 @@ export function Navbar({
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 text-xs font-medium tracking-wide transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-accent after:origin-center after:transition-transform after:duration-300 ${
+                className={`relative py-1 text-xs font-medium tracking-wide transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-primary after:origin-center after:transition-transform after:duration-300 ${
                   isActive
-                    ? "text-nav-pill-foreground after:scale-x-100"
+                    ? isLaderach
+                      ? "text-primary after:scale-x-100"
+                      : "text-nav-pill-foreground after:scale-x-100"
+                    : isLaderach
+                    ? "text-muted-foreground hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
                     : "text-nav-pill-foreground/80 hover:text-nav-pill-foreground after:scale-x-0 hover:after:scale-x-100"
                 }`}
               >
@@ -113,7 +138,11 @@ export function Navbar({
               sizes="28px"
             />
           </div>
-          <span className="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-nav-pill-foreground">
+          <span
+            className={`font-serif text-xl sm:text-2xl font-semibold tracking-wider ${
+              isLaderach ? "text-foreground" : "text-nav-pill-foreground"
+            }`}
+          >
             {lang === "en" ? "dovilla" : "دوفيلا"}
           </span>
         </Link>
@@ -125,7 +154,11 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setThemeMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-nav-pill-foreground transition-colors hover:bg-white/20"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                isLaderach
+                  ? "border-border bg-surface text-foreground hover:bg-secondary"
+                  : "border-white/15 bg-white/10 text-nav-pill-foreground hover:bg-white/20"
+              }`}
               aria-label="Select storefront theme"
               aria-expanded={themeMenuOpen}
             >
@@ -192,7 +225,11 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleLang}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-nav-pill-foreground transition-colors hover:bg-white/20"
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              isLaderach
+                ? "border-border bg-surface text-foreground hover:bg-secondary"
+                : "border-white/15 bg-white/10 text-nav-pill-foreground hover:bg-white/20"
+            }`}
             aria-label="Switch language"
           >
             <Globe className="h-3.5 w-3.5 opacity-85" strokeWidth={1.5} />
@@ -203,6 +240,7 @@ export function Navbar({
             isDark={isDark}
             onToggle={onToggleTheme}
             lang={lang}
+            lightSurface={isLaderach}
           />
 
           <button

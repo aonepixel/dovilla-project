@@ -24,6 +24,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { SiteShell } from "@/components/SiteShell";
 import { HeroSlider } from "@/components/HeroSlider";
+import { LaderachTemplate } from "@/components/LaderachTemplate";
 import { CustomBrandingStudio } from "@/components/CustomBrandingStudio";
 import { WholesaleSection } from "@/components/WholesaleSection";
 import { DigitalAdvantageSection } from "@/components/DigitalAdvantageSection";
@@ -580,7 +581,12 @@ function HomeContent() {
 export default function HomePage() {
   return (
     <SiteShell>
-      <HomeContent />
+      <HomeSwitcher />
     </SiteShell>
   );
+}
+
+function HomeSwitcher() {
+  const { brandTheme } = useStore();
+  return brandTheme === "laderach" ? <LaderachTemplate /> : <HomeContent />;
 }
